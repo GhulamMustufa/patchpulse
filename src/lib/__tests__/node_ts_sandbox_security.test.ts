@@ -282,6 +282,7 @@ describe("Phase 4A: Multi-Language Detection, Node Dependency Policy & Isolated 
       "3. TypeScript healthy project & 4. TypeScript broken project (tsc --noEmit diagnostics)",
       async () => {
         const healthyTs = await runIsolatedNodeJob({
+          timeoutMs: 12_000,
           files: [
             {
               path: "tsconfig.json",
@@ -338,6 +339,7 @@ describe("Phase 4A: Multi-Language Detection, Node Dependency Policy & Isolated 
         expect(tsDiag.tsDiagnostics?.some((d) => d.code === "TS2322")).toBe(true);
 
         const brokenSbx = await runIsolatedNodeJob({
+          timeoutMs: 12_000,
           files: [{ path: "broken.ts", content: brokenTsRepo.files[0].content }],
         });
         expect(brokenSbx.syntaxValid).toBe(false);
@@ -348,6 +350,7 @@ describe("Phase 4A: Multi-Language Detection, Node Dependency Policy & Isolated 
 
         // Valid TS file with zero tests returns NO_TESTS_FOUND (never false RESURRECTED)
         const noTestsTs = await runIsolatedNodeJob({
+          timeoutMs: 12_000,
           files: [{ path: "pure.ts", content: "export const version: number = 2;\n" }],
         });
         expect(noTestsTs.syntaxValid).toBe(true);
