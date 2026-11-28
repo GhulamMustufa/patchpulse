@@ -272,7 +272,7 @@ export function SideBySideDiff({
           <button
             type="button"
             onClick={onResurrect}
-            disabled={isResurrecting}
+            disabled={isResurrecting || (Boolean(isCustomMode) && !deadCode.trim())}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-xs font-semibold text-white transition-colors cursor-pointer"
           >
             {isResurrecting ? (

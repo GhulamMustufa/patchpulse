@@ -208,4 +208,74 @@ export async function dispatchNotification(webhookUrl, message) {
       },
     ],
   },
+  {
+    id: "patient_ts_strict_api",
+    name: "TypeSpecter (Strict TS API)",
+    repoSlug: "legacy-org/ts-strict-api",
+    deceasedYear: 2019,
+    cemeteryLocation: "TypeScript 2.x Legacy Service",
+    language: "typescript",
+    tombstoneInscription:
+      "Broken under strict TypeScript 5.9 due to implicit any parameters, legacy var bindings, and untyped JSON payloads.",
+    deadCode: `// TypeSpecter - Legacy TypeScript 2.x Formatter
+export function formatInvoice(order, taxRate) {
+  var subtotal = 0;
+  for (var i = 0; i < order.items.length; i++) {
+    subtotal += order.items[i].price * order.items[i].qty;
+  }
+  var total = subtotal * (1 + taxRate);
+  return {
+    id: order.id,
+    total: Number(total.toFixed(2)),
+  };
+}`,
+    expectedModernCode: `// TypeSpecter - Updated to Strict TypeScript 5.9 (via PatchPulse)
+export interface InvoiceItem {
+  price: number;
+  qty: number;
+}
+
+export interface InvoiceOrder {
+  id: string;
+  items: InvoiceItem[];
+}
+
+export interface FormattedInvoice {
+  id: string;
+  total: number;
+}
+
+export function formatInvoice(
+  order: InvoiceOrder,
+  taxRate: number
+): FormattedInvoice {
+  const subtotal = order.items.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
+  const total = subtotal * (1 + taxRate);
+  return {
+    id: order.id,
+    total: Number(total.toFixed(2)),
+  };
+}`,
+    legacyDependencies: ["typescript@2.9.2", "implicitAny"],
+    modernDependencies: ["typescript@^5.9.0", "strict: true"],
+    testSuites: [
+      {
+        name: "test_strict_type_check",
+        description: "Verify zero implicit any errors under TypeScript 5.9 strict mode",
+        legacyResult: "SYNTAX_ERROR",
+        resurrectedResult: "PASS",
+        executionMs: 14,
+      },
+      {
+        name: "test_invoice_calculation",
+        description: "Confirm immutable const reduction produces exact rounded total",
+        legacyResult: "FAIL",
+        resurrectedResult: "PASS",
+        executionMs: 6,
+      },
+    ],
+  },
 ];

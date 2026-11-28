@@ -40,6 +40,11 @@ export function GitHubIngestPanel({
     await onIngestGitHubUrl(repoUrl.trim());
   };
 
+  const handleQuickExample = async (url: string) => {
+    setRepoUrl(url);
+    await onIngestGitHubUrl(url);
+  };
+
   const handleZipChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -94,6 +99,35 @@ export function GitHubIngestPanel({
           </label>
         </div>
       </form>
+
+      {/* Quick-fill real public repo examples */}
+      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span className="text-slate-400">Try an example:</span>
+        {[
+          {
+            label: "Python (gpt-repository-loader)",
+            url: "https://github.com/mpoon/gpt-repository-loader",
+          },
+          {
+            label: "TypeScript (tsest)",
+            url: "https://github.com/ada87/tsest",
+          },
+          {
+            label: "JavaScript (test-extras)",
+            url: "https://github.com/sindresorhus/test-extras",
+          },
+        ].map((ex) => (
+          <button
+            key={ex.url}
+            type="button"
+            disabled={isLoading}
+            onClick={() => void handleQuickExample(ex.url)}
+            className="px-2 py-0.5 rounded border border-slate-800 bg-[#04070e] hover:border-cyan-500/50 text-slate-300 hover:text-cyan-200 transition-colors cursor-pointer disabled:opacity-50"
+          >
+            {ex.label}
+          </button>
+        ))}
+      </div>
 
       {error && (
         <div
