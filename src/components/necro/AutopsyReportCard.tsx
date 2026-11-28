@@ -93,6 +93,7 @@ function humanizeDependencyStatus(status?: string): string {
 function formatDriverName(driver?: string): string {
   if (driver === "docker") return "Docker Container (Offline)";
   if (driver === "seatbelt") return "macOS Seatbelt Sandbox (Offline)";
+  if (driver === "e2b") return "E2B Cloud Micro-VM";
   if (driver === "unavailable") return "Sandbox Unavailable";
   return driver || "Isolated Worker";
 }

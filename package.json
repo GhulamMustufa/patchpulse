@@ -19,6 +19,7 @@
     "@neondatabase/serverless": "^0.10.1",
     "ai": "^3.4.0",
     "clsx": "^2.1.1",
+    "e2b": "^2.55.0",
     "lucide-react": "^0.460.0",
     "next": "^15.0.0",
     "react": "^19.0.0",

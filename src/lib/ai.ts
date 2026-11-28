@@ -32,7 +32,7 @@ export async function generateGeminiRepairProposal(input: {
 }): Promise<GeminiRepairResult> {
   const start = Date.now();
   const apiKey = process.env.GEMINI_API_KEY;
-  const modelName = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+  const modelName = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
   if (!apiKey || apiKey === "your_gemini_api_key_here") {
     return {
@@ -183,7 +183,7 @@ export async function executeAgentWorkflow(
   try {
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
-      model: process.env.GEMINI_MODEL || "gemini-2.0-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
     });
     const res = await model.generateContent(prompt);
     return {

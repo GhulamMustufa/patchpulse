@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   const workerConfigured = Boolean(
-    process.env.SANDBOX_WORKER_URL && process.env.SANDBOX_WORKER_TOKEN
+    (process.env.SANDBOX_WORKER_URL && process.env.SANDBOX_WORKER_TOKEN) ||
+      process.env.E2B_API_KEY
   );
 
   return NextResponse.json({

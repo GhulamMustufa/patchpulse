@@ -238,7 +238,7 @@ export const SandboxExecuteRequestSchema = z.object({
 export const SandboxWorkerResponseSchema = z.object({
   result: z.object({
     jobId: z.string(),
-    driver: z.enum(["docker", "seatbelt", "unavailable"]),
+    driver: z.enum(["docker", "seatbelt", "e2b", "unavailable"]),
     driverDetail: z.string(),
     status: z.enum([
       "PASSED",

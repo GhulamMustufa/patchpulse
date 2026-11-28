@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { evaluateDependencyPolicy, DependencyPolicyResult } from "./dependency-policy";
+import { runJobInE2BSandbox } from "./e2b-sandbox";
 import { detectProjectLanguageAndFramework, ProjectLanguageProfile } from "./language-detector";
 import {
   evaluateNodeDependencyPolicy,
@@ -209,6 +210,40 @@ export async function submitSandboxExecutionJob(
   const workerToken = isNodeTarget
     ? process.env.NODE_SANDBOX_WORKER_TOKEN || process.env.SANDBOX_WORKER_TOKEN
     : process.env.SANDBOX_WORKER_TOKEN;
+
+  const preferE2B =
+    Boolean(process.env.E2B_API_KEY) &&
+    (process.env.SANDBOX_DRIVER === "e2b" || !workerUrl || !workerToken);
+
+  if (preferE2B) {
+    try {
+      const e2bResult = await runJobInE2BSandbox({
+        jobId,
+        runtime: isNodeTarget ? "node" : "python",
+        files: req.files,
+        timeoutMs: req.timeoutMs,
+      });
+      job.result = e2bResult;
+      job.resurrectionState = mapSandboxResultToResurrectionState(e2bResult);
+      job.status =
+        job.resurrectionState === "VERIFICATION_BLOCKED"
+          ? "BLOCKED"
+          : job.resurrectionState === "FAILED"
+            ? "FAILED"
+            : "COMPLETED";
+      job.completedAt = new Date().toISOString();
+      return { ok: true, job, deduplicated: false };
+    } catch (err: unknown) {
+      job.status = "BLOCKED";
+      job.resurrectionState = "VERIFICATION_BLOCKED";
+      job.error =
+        err instanceof Error
+          ? `E2B cloud sandbox failed: ${err.message}`
+          : "E2B cloud sandbox failed.";
+      job.completedAt = new Date().toISOString();
+      return { ok: true, job, deduplicated: false };
+    }
+  }
 
   if (!workerUrl || !workerToken) {
     job.status = "BLOCKED";
