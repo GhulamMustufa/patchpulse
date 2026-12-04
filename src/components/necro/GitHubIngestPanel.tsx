@@ -105,16 +105,16 @@ export function GitHubIngestPanel({
         <span className="text-slate-400">Try an example:</span>
         {[
           {
+            label: "Python (student-grade-calculator • 10 tests)",
+            url: "https://github.com/maida-maryam06/student-grade-calculator",
+          },
+          {
             label: "Python (gpt-repository-loader)",
             url: "https://github.com/mpoon/gpt-repository-loader",
           },
           {
             label: "TypeScript (tsest)",
             url: "https://github.com/ada87/tsest",
-          },
-          {
-            label: "JavaScript (test-extras)",
-            url: "https://github.com/sindresorhus/test-extras",
           },
         ].map((ex) => (
           <button
@@ -128,6 +128,12 @@ export function GitHubIngestPanel({
           </button>
         ))}
       </div>
+
+      <p className="text-[11px] text-slate-400">
+        <span className="text-emerald-400 font-medium">Zero-Network Security:</span>{" "}
+        Tests run inside an isolated offline E2B micro-VM (Python 3.12, Node 20, TypeScript 5.9). Arbitrary{" "}
+        <code className="text-slate-300">pip</code>/<code className="text-slate-300">npm</code> network installs are intentionally blocked—repos needing external packages are flagged honestly instead of faking a pass.
+      </p>
 
       {error && (
         <div

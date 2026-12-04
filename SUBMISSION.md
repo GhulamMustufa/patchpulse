@@ -1,6 +1,7 @@
 # PatchPulse — Hackathon Submission Overview
 
 > **Project:** PatchPulse — AI Code Repair & Offline Verification Platform  
+> **Live App:** https://patchpulse-two.vercel.app/  
 > **Repository:** https://github.com/GhulamMustufa/patchpulse  
 > **Author:** Ghulam Mustafa (`GhulamMustufa`)  
 > **Verified Status:** 40/40 automated tests passing across 8 suites • 0 security audit findings
